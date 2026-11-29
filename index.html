@@ -1,0 +1,100 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#170b30"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bunpou"><title>Nihongo Bunpou</title><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#170b30;--card:#251645;--ink:#f3eeff;--mute:#b4a3db;--line:#3f2d68;--accent:#d3bfff;--on:#170b30;--sakura:#b08fff;--ok:#4cc38a;--no:#ff7c98;--gold:#f2cf6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;min-height:100dvh;background:radial-gradient(900px 420px at 110% -5%,#f08fa847,transparent 60%),radial-gradient(700px 380px at -10% 105%,#9c63ff33,transparent 60%),#0f0622;background-attachment:fixed}
+main{max-width:480px;margin:0 auto;padding:18px 16px 40px}
+button{cursor:pointer;font:inherit;color:inherit}
+.hero{border-radius:26px;padding:20px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#4d2f8f,#9c63ff 55%,#f08fa8 120%);box-shadow:0 10px 28px #4d2f8f47}
+.hero h1{margin:0;font-size:24px}.hero p{margin:4px 0 0;font-size:13px;opacity:.9}
+.hero .wm{position:absolute;right:-6px;bottom:-26px;font-size:104px;font-weight:700;opacity:.16;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700}
+.panel,.sc{background:color-mix(in srgb,var(--card) 84%,transparent);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:14px;backdrop-filter:blur(7px)}
+.menu{display:grid;gap:10px;margin-bottom:14px}
+.mc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card)}
+.mc .ic{font-size:28px;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.mc.a .ic{background:linear-gradient(135deg,#ffa3b8,#f0587f)}.mc.b .ic{background:linear-gradient(135deg,#a97fff,#4d2f8f)}.mc.c .ic{background:linear-gradient(135deg,#ffd27a,#f29a3c)}.mc.d .ic{background:linear-gradient(135deg,#9ff0e0,#1fa9a0)}
+.mc b{display:block;font-size:19px}.mc span{font-size:13px;color:var(--mute)}
+.back{background:transparent;border:0;font-size:16px;padding:6px 0;margin-bottom:6px;font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.sec{padding:11px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.sec[aria-pressed=true]{background:linear-gradient(135deg,#4d2f8f,#9c63ff);color:#fff;border-color:transparent}
+.fld{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px}
+.rw{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:color-mix(in srgb,var(--card) 84%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:6px}
+.rw .t{flex:1;min-width:0}.rw .t b{display:block;font-size:19px}.rw .t span{font-size:13px;color:var(--mute)}
+.bd{border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--line)}
+.bd.e{background:color-mix(in srgb,var(--ok) 20%,var(--card));color:var(--ok)}.bd.a{background:color-mix(in srgb,var(--no) 18%,var(--card));color:var(--no)}
+.pri{padding:14px 18px;border:0;border-radius:14px;background:linear-gradient(135deg,#4d2f8f,#9c63ff);color:#fff;font-weight:700;width:100%;font-size:16px;margin-top:8px}
+.ghost{padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;width:100%;font-size:16px;margin-top:8px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f08fa8,#9f6cf0)}
+.q{min-height:230px;border:1px solid var(--line);border-radius:24px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--sakura) 16%,var(--card)))}
+.q .big{font-size:30px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.q .h{font-size:14px;color:var(--mute)}
+.ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.bk{position:absolute;inset:0;background:#100a1e8c}
+.sh{position:relative;background:var(--card);width:100%;max-width:480px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:44px 16px 28px;border:1px solid var(--line)}
+.sh .x{position:absolute;top:8px;right:6px;background:transparent;border:0;font-size:22px;padding:8px 12px}
+.dj{font-size:30px;font-weight:700;text-align:center;line-height:1.3;overflow-wrap:anywhere}
+.dm{text-align:center;font-size:18px;font-weight:700;color:var(--accent);margin:8px 0 12px}
+.blk{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}
+.blk h4{margin:0 0 6px;font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.ex{padding:10px 0;border-bottom:1px solid var(--line)}.ex:last-child{border:0}
+.ex .jp{font-size:19px;line-height:1.7}.ex .tr{color:var(--mute);font-size:14px}.ex .src{font-size:12px;color:var(--mute);margin-top:4px}
+.ex img{width:100%;border-radius:12px;margin:6px 0}
+.audio{border:1px solid var(--line);background:var(--card);color:var(--accent);padding:7px 12px;border-radius:99px;font-size:13px;margin-top:6px}
+.mr{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line)}
+.hide{display:none!important}
+b{color:var(--gold)}
+</style></head><body><main id="app"></main><div id="ov"></div><script src="data.js"></script><script>
+const $=s=>document.querySelector(s);
+const KEY='nihongo-bunpou-progress-v1';let P={};try{P=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const due=d=>P[d._id]?.due&&P[d._id].due<=Date.now(),lrn=d=>!!P[d._id]?.learned;
+const asset=s=>(s||'').replace(/src="asset:\/\/([a-f0-9]{64})"/g,'alt="" data-aid="$1"');
+const rh=s=>asset(s).replace(/<span class="sound-ref" data-asset="([a-f0-9]{64})"><\/span>/g,(m,i)=>`<button class="audio" data-play="${i}">▶ Putar audio</button>`);
+const plain=s=>(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const loaded={};
+function need(id){const c=AMAP[id];if(!c||ASSETS[id])return Promise.resolve();return loaded[c]||(loaded[c]=new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/'+c+'.js';s.onload=ok;s.onerror=()=>{delete loaded[c];no()};document.head.appendChild(s)}))}
+function hydrate(r){r.querySelectorAll('img[data-aid]').forEach(im=>need(im.dataset.aid).then(()=>{im.src=ASSETS[im.dataset.aid]||''}).catch(()=>{}))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){const o=b.textContent;b.textContent='Memuat…';need(b.dataset.play).then(()=>{b.textContent=o;const s=ASSETS[b.dataset.play];if(s)new Audio(s).play().catch(()=>b.textContent='Audio gagal')}).catch(()=>b.textContent='Audio gagal')}});
+const S={v:'home',lv:'all',q:'',st:'all',fl:[],i:0,show:false};
+const ch=d=>d._chapter?'Bab '+d._chapter:'Lainnya';
+function go(v){S.v=v;if(v==='flash')deck(DATA.filter(d=>!lrn(d)));if(v==='due')deck(DATA.filter(due));draw();scrollTo(0,0)}
+function deck(l){S.fl=l.slice().sort(()=>Math.random()-.5);S.i=0;S.show=false}
+function stat(){const n=DATA.length,l=DATA.filter(lrn).length;return{n,l,d:DATA.filter(due).length,p:Math.round(l/n*100)}}
+function draw(){const a=$('#app'),t=stat();
+if(S.v==='home'){a.innerHTML=`<div class="hero"><div class="wm">文</div><h1>文法を身につけよう</h1><p>Nihongo Bunpou · Minna no Nihongo N5 & N4</p></div>
+<div class="chips"><span class="chip">📚 ${t.n} materi</span><span class="chip">✅ ${t.l} paham</span><span class="chip">🔁 ${t.d} diulang</span><span class="chip">${t.p}%</span></div>
+<div class="bar"><i style="width:${t.p}%"></i></div>
+<div class="menu"><button class="mc a" data-go="list"><div class="ic">文</div><div><b>Materi</b><span>Daftar pola & penjelasan lengkap</span></div></button>
+<button class="mc b" data-go="flash"><div class="ic">札</div><div><b>Belajar Kartu</b><span>Tebak arti pola, tandai paham</span></div></button>
+<button class="mc c" data-go="due"><div class="ic">🔁</div><div><b>Ulangi Materi</b><span>${t.d} kartu jatuh tempo</span></div></button>
+<button class="mc d" data-go="stats"><div class="ic">📊</div><div><b>Statistik</b><span>Progres per bab</span></div></button></div>`}
+else if(S.v==='list'){const L=DATA.filter(d=>(S.lv==='all'||d._level===S.lv)&&(S.st==='all'||(S.st==='new'?!lrn(d):S.st==='learned'?lrn(d):due(d)))&&(!S.q||plain([d.Grammar,d.Meaning,d.Formula,d.Sentence1,d.Translation1].join(' ')).toLowerCase().includes(S.q)));
+a.innerHTML=`<button class="back" data-go="home">← Beranda</button><h2 style="margin:0 0 8px">Materi · ${L.length}</h2>
+<div class="modes">${['all','N5','N4'].map(x=>`<button class="sec" data-lv="${x}" aria-pressed="${S.lv===x}">${x==='all'?'Semua':x}</button>`).join('')}</div>
+<input id="q" class="fld" placeholder="Cari pola, arti, contoh…" value="${S.q}">
+<select id="st" class="fld"><option value="all">Semua status</option><option value="new"${S.st==='new'?' selected':''}>Belum dipelajari</option><option value="learned"${S.st==='learned'?' selected':''}>Sudah dipelajari</option><option value="due"${S.st==='due'?' selected':''}>Perlu diulang</option></select>
+${L.map(d=>`<button class="rw" data-open="${d._id}"><div class="t"><b>${rh(d.Grammar)}</b><span>${plain(d.Meaning)} · ${d._level} · ${ch(d)}</span></div><span class="bd ${lrn(d)?'e':due(d)?'a':''}">${lrn(d)?'✓ paham':due(d)?'ulang':'baru'}</span></button>`).join('')||'<p class="mute">Tidak ada materi.</p>'}`;
+const q=$('#q');q.oninput=()=>{S.q=q.value.trim().toLowerCase();const p=q.selectionStart;draw();const n=$('#q');n.focus();n.setSelectionRange(p,p)};$('#st').onchange=e=>{S.st=e.target.value;draw()}}
+else if(S.v==='flash'||S.v==='due'){const d=S.fl[S.i];
+a.innerHTML=`<button class="back" data-go="home">← Beranda</button>`+(d?`<div class="bar"><i style="width:${S.i/S.fl.length*100}%"></i></div><p class="mute" style="color:var(--mute);font-size:14px">${S.i+1} / ${S.fl.length} · ${d._level} · ${ch(d)}</p>
+<div class="q"><div class="big">${rh(d.Grammar)}</div>${S.show?`<div class="h" style="font-size:18px;color:var(--accent)">${rh(d.Meaning)}</div><div class="h">${rh(d.Formula||'')}</div>`:'<div class="h">Apa arti & cara pakainya?</div>'}</div>
+${S.show?`<button class="pri" data-rate="1">Sudah paham ✓</button><button class="ghost" data-rate="0">Ulangi lagi</button><button class="ghost" data-open="${d._id}">Lihat detail</button>`:`<button class="pri" data-reveal>Tampilkan jawaban</button>`}`:`<div class="panel" style="text-align:center;padding:30px"><div style="font-size:56px">🎉</div><b>Sesi selesai</b><p style="color:var(--mute)">Tidak ada kartu tersisa.</p><button class="pri" data-go="home">Kembali</button></div>`)}
+else{const g=(l)=>DATA.filter(d=>d._level===l);const c=x=>x.filter(lrn).length;
+a.innerHTML=`<button class="back" data-go="home">← Beranda</button><h2 style="margin:0 0 10px">Statistik</h2>
+<div class="panel"><div class="mr"><span>N5</span><b>${c(g('N5'))}/${g('N5').length}</b></div><div class="mr"><span>N4</span><b>${c(g('N4'))}/${g('N4').length}</b></div><div class="mr"><span>Jatuh tempo</span><b>${t.d}</b></div><div class="mr" style="border:0"><span>Total</span><b>${t.p}%</b></div></div>
+${['N5','N4'].map(l=>`<div class="panel"><b>${l}</b>`+[...new Set(g(l).map(d=>d._chapter))].sort((x,y)=>x-y).map(k=>{const r=g(l).filter(d=>d._chapter===k),p=Math.round(c(r)/r.length*100);return `<div class="mr" style="display:block"><span>${k?'Bab '+k:'Lainnya'} — ${c(r)}/${r.length}</span><div class="bar" style="margin:6px 0 0"><i style="width:${p}%"></i></div></div>`}).join('')+'</div>').join('')}`}}
+function sheet(id){const d=DATA.find(x=>x._id===id);if(!d)return;let ex='';
+for(let i=1;i<=5;i++){if(d['Sentence'+i])ex+=`<div class="ex">${rh(d['Picture'+i]||'')}<div class="jp">${rh(d['Sentence'+i])}</div><div class="tr">${rh(d['Translation'+i]||'')}</div>${rh(d['Audio'+i]||'')}<div class="src">${rh(d['Source'+i]||'')}</div></div>`}
+for(let i=1;i<=5;i++){if(d['Ex'+i])ex+=`<div class="ex"><div class="jp">${rh(d['Ex'+i])}</div><div class="tr">${rh(d['ExTranslation'+i]||'')}</div>${rh(d['ExAudio'+i]||'')}</div>`}
+$('#ov').innerHTML=`<div class="ov"><div class="bk" data-close></div><div class="sh"><button class="x" data-close>✕</button><div class="dj">${rh(d.Grammar)}</div><div class="dm">${rh(d.Meaning)}</div><div style="text-align:center;margin-bottom:10px"><span class="bd">${d._level} · ${ch(d)}</span></div>
+${d.Formula?`<div class="blk"><h4>RUMUS</h4>${rh(d.Formula)}</div>`:''}${d.Nuance?`<div class="blk"><h4>NUANSA</h4>${rh(d.Nuance)}</div>`:''}${ex?`<div class="blk"><h4>CONTOH</h4>${ex}</div>`:''}
+<button class="pri" data-mark="${d._id}">${lrn(d)?'Batalkan tanda paham':'Tandai sudah paham ✓'}</button></div></div>`;document.body.style.overflow='hidden';hydrate($('#ov'))}
+function closeSheet(){$('#ov').innerHTML='';document.body.style.overflow=''}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-lv],[data-open],[data-close],[data-mark],[data-reveal],[data-rate]');if(!t)return;
+if(t.dataset.go)go(t.dataset.go);else if(t.dataset.lv){S.lv=t.dataset.lv;draw()}else if('open'in t.dataset)sheet(t.dataset.open);else if('close'in t.dataset)closeSheet();
+else if(t.dataset.mark){const p=P[t.dataset.mark]||{};p.learned=!p.learned;P[t.dataset.mark]=p;sv();closeSheet();draw()}
+else if('reveal'in t.dataset){S.show=true;draw()}
+else if('rate'in t.dataset){const d=S.fl[S.i],p=P[d._id]||{};if(t.dataset.rate==='1'){p.learned=true;p.streak=(p.streak||0)+1;p.due=Date.now()+[1,3,7,14,30][Math.min(p.streak-1,4)]*864e5}else{p.learned=false;p.streak=0;p.due=Date.now()+6e5}P[d._id]=p;sv();S.i++;S.show=false;draw()}});
+draw();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>
